@@ -60,12 +60,16 @@ module Diff_tree = struct
                     | None, None (* not reached *) ->
                         res.comment_changeset
             in
-            if not ldata.leaf then { res with comment_changeset = comment_changeset }
+            if not ldata.leaf then
+                { res with comment_changeset = comment_changeset;
+                  inter = (Config_tree.clone[@alert "-exn"]) ~descent:false res.left res.inter path; }
             else
             let ov = ldata.values in
             let v = rdata.values in
             match ov, v with
-            | [_], [_] -> if ov = v then { res with comment_changeset = comment_changeset }
+            | [_], [_] -> if ov = v then
+                          { res with comment_changeset = comment_changeset;
+                            inter = (Config_tree.clone[@alert "-exn"]) ~descent:false res.left res.inter path; }
                           else
                           { res with sub = (Config_tree.clone[@alert "-exn"]) res.left res.sub path;
                             del = (Config_tree.clone[@alert "-exn"]) res.left res.del path;
@@ -73,7 +77,9 @@ module Diff_tree = struct
                             comment_changeset = comment_changeset; }
             | _, _ -> let ov_set = ValueS.of_list ov in
                       let v_set = ValueS.of_list v in
-                      if ValueS.equal ov_set v_set then { res with comment_changeset = comment_changeset }
+                      if ValueS.equal ov_set v_set then
+                          { res with comment_changeset = comment_changeset;
+                            inter = (Config_tree.clone[@alert "-exn"]) ~descent:false res.left res.inter path; }
                       else
                       let sub_vals = ValueS.elements (ValueS.diff ov_set v_set) in
                       let add_vals = ValueS.elements (ValueS.diff v_set ov_set) in
