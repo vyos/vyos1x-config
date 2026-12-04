@@ -295,6 +295,24 @@ let value_paths_of_tree node =
                     in (p, a')
     in List.rev (Vytree.fold_tree_with_path (func node) ([], []) node)
 
+
+let comment_set_of_subtree node path =
+    let subtree = get_subtree ~with_node:true node path in
+    let prefix_path = Util.drop_last path in
+    let func (p, a) t =
+        match p with
+        | [] -> (p, a)
+        | _ ->
+            let data = Vytree.data_of_node t in
+            match data.comment with
+            | None -> (p, a)
+            | _ as c ->
+                let q = List.rev p in
+                (p, (prefix_path @ q, c) :: a)
+    in
+    Vytree.fold_tree_with_path func ([], []) subtree
+
+
 let prune_delete node path =
     (* raises:
         [Vytree.Nonexistent_path] from is_tag_value; delete

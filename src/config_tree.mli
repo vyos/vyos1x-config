@@ -89,6 +89,8 @@ val get_subtree : ?with_node:bool -> t -> string list -> t
 
 val value_paths_of_tree : t -> string list list
 
+val comment_set_of_subtree : t -> string list -> (string list * string option) list
+
 val clone : ?descent:bool -> ?set_values:string list option -> t -> t -> string list -> t
 [@@alert exn "Vytree.Nonexistent_path"]
 
