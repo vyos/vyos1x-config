@@ -1,6 +1,5 @@
 type value_behaviour = AddValue | ReplaceValue [@@deriving yojson]
 type command = Set | Delete
-type comment_op = Copy | Drop | Insert of string
 
 exception Duplicate_value
 exception Node_has_no_value
@@ -90,7 +89,9 @@ val get_subtree : ?with_node:bool -> t -> string list -> t
 
 val value_paths_of_tree : t -> string list list
 
-val clone : ?descent:bool -> ?set_values:string list option -> ?comments:comment_op -> t -> t -> string list -> t
+val comment_set_of_subtree : t -> string list -> (string list * string option) list
+
+val clone : ?descent:bool -> ?set_values:string list option -> t -> t -> string list -> t
 [@@alert exn "Vytree.Nonexistent_path"]
 
 val render_commands : ?op:command -> t -> string list -> string
